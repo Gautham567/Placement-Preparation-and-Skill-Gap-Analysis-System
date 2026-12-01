@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, chip %}
+{% block title %}Skills and plan{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Check your skills</h1>
+  <p class="lede">Rate yourself from 1 to 5 in each area. We compare your ratings with a target of 4 and share your study hours out to close the biggest gaps first.</p>
+</header>
+
+{% if error %}
+<div class="alert alert--danger" role="alert">{{ icon('alert') }}<div><strong>Check your entries.</strong> {{ error }}</div></div>
+{% endif %}
+
+<div class="assess-layout">
+  <form method="post" class="panel assess-form" data-ratings-form data-restore="{{ 'false' if submitted else 'true' }}">
+    <fieldset>
+      <legend>Your current level</legend>
+      {% for c in ALL_CATEGORIES %}
+      <div class="rating">
+        <div class="rating-head">
+          <label for="r-{{ c }}">{{ c|label }}</label>
+          <output class="rating-out" for="r-{{ c }}" data-out="{{ c }}">{{ values[c] }} of 5</output>
+        </div>
+        <input class="range" type="range" id="r-{{ c }}" name="{{ c }}" min="1" max="5" step="1" value="{{ values[c] }}" style="--fill: {{ (values[c] - 1) * 25 }}%" aria-describedby="hint-{{ c }}">
+        <div class="range-scale" aria-hidden="true"><span>Beginner</span><span>Expert</span></div>
+        <p class="hint" id="hint-{{ c }}">Topics: {{ TOPICS[c]|join(', ') }}.</p>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Your study time</legend>
+      <div class="field-row">
+        <div class="field">
+          <label for="days">Days until your placements</label>
+          <input class="input" id="days" name="days" type="number" inputmode="numeric" min="1" max="365" step="1" value="{{ values.days }}" required>
+          <p class="hint">Between 1 and 365 days.</p>
+        </div>
+        <div class="field">
+          <label for="hours">Study hours per day</label>
+          <input class="input" id="hours" name="hours" type="number" inputmode="decimal" min="0.5" max="12" step="0.5" value="{{ values.hours }}" required>
+          <p class="hint">Between 0.5 and 12 hours.</p>
+        </div>
+      </div>
+    </fieldset>
+    <button class="btn btn--primary" type="submit">Build my plan</button>
+  </form>
+
+  <aside class="panel assess-preview" aria-labelledby="preview-h">
+    <h2 id="preview-h">Live preview</h2>
+    <p class="muted">The chart updates as you move the sliders.</p>
+    <svg class="radar" data-radar data-radar-live role="img" aria-label="Radar chart of the ratings you have set"></svg>
+    <ul class="gap-list" data-live-gaps></ul>
+  </aside>
+</div>
+
+{% if analysis %}
+<section class="results" id="results" data-has-results tabindex="-1" aria-labelledby="gaps-h">
+  <h2 id="gaps-h">Your skill gaps</h2>
+  <div class="panel panel--flush">
+    <div class="table-wrap" role="region" aria-labelledby="gaps-h" tabindex="0">
+      <table class="table">
+        <thead><tr><th scope="col">Area</th><th scope="col">Your rating</th><th scope="col">Gap to target</th><th scope="col">Priority</th></tr></thead>
+        <tbody>
+        {% for row in analysis %}
+          <tr><th scope="row"><span class="swatch cat-{{ row.category }}"></span>{{ row.category|label }}</th><td>{{ row.rating }} of 5</td><td>{{ row.gap }}</td><td>{{ chip(row.priority) }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="results-sub" id="plan-h">Preparation plan</h2>
+  <p class="muted">{{ '%g'|format(plan.total_hours) }} hours in total, weighted towards your biggest gaps.</p>
+  {% set parts = [] %}
+  {% for e in plan.entries %}{% set _ = parts.append((e.category|label) ~ ' ' ~ ('%g'|format(e.hours)) ~ ' hours') %}{% endfor %}
+  <div class="split" role="img" aria-label="Study hours by area: {{ parts|join(', ') }}">
+    {% for e in plan.entries %}<span class="cat-{{ e.category }}" style="flex-grow: {{ e.hours }}"></span>{% endfor %}
+  </div>
+  <ul class="legend legend--plan">
+    {% for e in plan.entries %}<li><span class="swatch cat-{{ e.category }}"></span>{{ e.category|label }}, {{ '%g'|format(e.hours) }} h</li>{% endfor %}
+  </ul>
+
+  <div class="plan-list">
+    {% for e in plan.entries %}
+    <details class="plan-item" {% if loop.first %}open{% endif %}>
+      <summary>
+        <span class="plan-name"><span class="swatch cat-{{ e.category }}"></span>{{ e.category|label }}</span>
+        {{ chip(e.priority) }}
+        <span class="plan-hours">{{ '%g'|format(e.hours) }} hours</span>
+      </summary>
+      <ul class="plan-topics">
+        {% for t in e.topics %}<li><span>{{ t }}</span><span class="muted">about {{ '%g'|format(e.hours_per_topic) }} h</span></li>{% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </div>
+  <p class="actions"><a class="btn btn--primary" href="{{ url_for('quiz_page', category=analysis[0].category) }}">Practise {{ analysis[0].category|label }} first</a></p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, chip, trend_chip %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set taken = summary.categories.values()|map(attribute='attempts')|sum %}
+<header class="page-head">
+  <h1>Dashboard</h1>
+  <p class="lede">Rate your skills, practise your weakest area first, and watch your quiz scores change over time.</p>
+</header>
+
+<div class="dash">
+  <section class="panel dash-profile" aria-labelledby="profile-h">
+    <h2 id="profile-h">Skill profile</h2>
+    <p class="muted">Your own ratings compared with the target level of 4.</p>
+    <svg class="radar" data-radar data-radar-home role="img" aria-label="Radar chart comparing your skill ratings with the target level of 4"></svg>
+    <ul class="legend">
+      <li><span class="legend-line legend-line--you"></span>Your rating</li>
+      <li><span class="legend-line legend-line--target"></span>Target level (4)</li>
+    </ul>
+    <div class="empty" data-profile-empty>
+      <p>You have not rated your skills on this device yet. It takes about a minute.</p>
+      <a class="btn btn--primary" href="{{ url_for('assess') }}">Check your skills</a>
+    </div>
+    <ul class="gap-list" data-profile-gaps hidden></ul>
+  </section>
+
+  <div class="dash-side">
+  <section class="panel" aria-labelledby="results-h">
+    <h2 id="results-h">Quiz results</h2>
+    <dl class="stat-list">
+      <div><dt>Average score</dt><dd>{% if taken %}{{ summary.overall_average }}%{% else %}No attempts yet{% endif %}</dd></div>
+      <div><dt>Quizzes taken</dt><dd>{{ taken }}</dd></div>
+      <div><dt>Lowest average</dt><dd>{% if summary.weakest %}{{ summary.weakest|label }}{% else %}Not enough data{% endif %}</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" aria-labelledby="next-h">
+    <h2 id="next-h">Suggested next step</h2>
+    {% if summary.weakest %}
+      <p>Your lowest quiz average is in {{ summary.weakest|label }}. Another set of questions is the quickest way to raise it.</p>
+      <a class="btn btn--primary" href="{{ url_for('quiz_page', category=summary.weakest) }}">Practise {{ summary.weakest|label }}</a>
+    {% else %}
+      <p>Take your first quiz so the dashboard can show which area needs the most work.</p>
+      <a class="btn btn--primary" href="{{ url_for('quiz_page', category='aptitude') }}">Start an aptitude quiz</a>
+    {% endif %}
+  </section>
+  </div>
+
+  <section class="panel panel--flush dash-wide" aria-labelledby="areas-h">
+    <div class="panel-head"><h2 id="areas-h">Practice areas</h2></div>
+    <div class="table-wrap" role="region" aria-labelledby="areas-h" tabindex="0">
+      <table class="table">
+        <thead><tr><th scope="col">Area</th><th scope="col" class="col-topics">Topics covered</th><th scope="col">Attempts</th><th scope="col">Average</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+        <tbody>
+        {% for c in ALL_CATEGORIES %}
+          {% set d = summary.categories[c] %}
+          <tr>
+            <th scope="row"><span class="swatch cat-{{ c }}"></span>{{ c|label }}</th>
+            <td class="col-topics muted">{{ TOPICS[c]|join(', ') }}</td>
+            <td>{{ d.attempts }}</td>
+            <td>{% if d.attempts %}{{ d.average }}%{% else %}<span class="muted">None yet</span>{% endif %}</td>
+            <td class="cell-action"><a class="btn btn--secondary btn--sm" href="{{ url_for('quiz_page', category=c) }}">Start quiz<span class="visually-hidden"> for {{ c|label }}</span></a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel panel--flush dash-wide" aria-labelledby="recent-h">
+    <div class="panel-head"><h2 id="recent-h">Recent attempts</h2></div>
+    {% if recent %}
+    <div class="table-wrap" role="region" aria-labelledby="recent-h" tabindex="0">
+      <table class="table">
+        <thead><tr><th scope="col">Area</th><th scope="col">Score</th><th scope="col">Percentage</th><th scope="col">Date</th></tr></thead>
+        <tbody>
+        {% for r in recent %}
+          <tr><th scope="row"><span class="swatch cat-{{ r.category }}"></span>{{ r.category|label }}</th><td>{{ r.score }} / {{ r.total }}</td><td>{{ r.percentage }}%</td><td>{{ (r.date or '')[:10] }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="panel-body muted">Nothing here yet. Finished quizzes appear in this list.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

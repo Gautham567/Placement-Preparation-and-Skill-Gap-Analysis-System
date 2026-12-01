@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Mock interview{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Mock interview</h1>
+  <p class="lede">Answer each question out loud against the clock, then compare your answer with a textbook or a mentor.</p>
+  <nav class="seg" aria-label="Interview type">
+    {% for o in options %}<a href="{{ url_for('interview_page', category=o, role=role) }}" {% if o == category %}aria-current="page"{% endif %}>{{ o|label }}</a>{% endfor %}
+  </nav>
+</header>
+
+<section aria-labelledby="q-h">
+  <h2 id="q-h">Practice questions</h2>
+  <ul class="practice-list">
+    {% for p in prompts %}
+    <li class="practice" data-timer="120">
+      <p class="practice-q">{{ p }}</p>
+      <div class="practice-tools">
+        <span class="timer">{{ icon('clock', 16) }}<span data-timer-out>2:00</span></span>
+        <button type="button" class="btn btn--secondary btn--sm" data-timer-btn>Start timer</button>
+        <span class="hint" role="status" data-timer-status></span>
+      </div>
+      <label class="visually-hidden" for="draft-{{ loop.index }}">Draft answer to: {{ p }}</label>
+      <textarea class="input" id="draft-{{ loop.index }}" rows="3" placeholder="Draft your answer here. It is not saved."></textarea>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="actions"><a class="btn btn--secondary" href="{{ url_for('interview_page', category=category, role=role) }}">Get new questions</a></p>
+</section>
+
+<section class="ai-prompt" aria-labelledby="ai-h">
+  <h2 id="ai-h">Practise with an AI interviewer</h2>
+  <p class="muted">Paste this prompt into an AI assistant. Always check its feedback against a reliable source before you rely on it.</p>
+  <form method="get" class="inline-form">
+    <input type="hidden" name="category" value="{{ category }}">
+    <div class="field">
+      <label for="role">Target role</label>
+      <input class="input" id="role" name="role" type="text" value="{{ role }}" maxlength="60" required>
+    </div>
+    <button class="btn btn--secondary" type="submit">Update prompt</button>
+  </form>
+  <pre class="prompt" id="ai-prompt" tabindex="0">{{ ai_prompt }}</pre>
+  <p class="actions">
+    <button type="button" class="btn btn--primary" data-copy data-copy-target="#ai-prompt">{{ icon('copy', 18) }}Copy prompt</button>
+    <span class="hint" role="status" data-copy-status></span>
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}{{ {404: 'Page not found', 500: 'Something went wrong'}.get(status, 'Request not completed') }}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>{{ {404: 'Page not found', 500: 'Something went wrong'}.get(status, 'We could not complete that') }}</h1>
+</header>
+<div class="alert alert--danger" role="alert">{{ icon('alert') }}<div>{{ message }}</div></div>
+<p class="actions">
+  <a class="btn btn--primary" href="{{ url_for('index') }}">Go to the dashboard</a>
+  <button type="button" class="btn btn--secondary" data-back>Go back</button>
+</p>
+{% endblock %}

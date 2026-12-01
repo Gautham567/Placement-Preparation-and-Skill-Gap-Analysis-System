@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}{{ category|label }} quiz{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>{{ category|label }} quiz</h1>
+  <nav class="seg" aria-label="Quiz areas">
+    {% for c in ALL_CATEGORIES %}<a href="{{ url_for('quiz_page', category=c) }}" {% if c == category %}aria-current="page"{% endif %}>{{ c|label }}</a>{% endfor %}
+  </nav>
+</header>
+
+{% if result %}
+{% set pct = result.percentage %}
+<section class="result" aria-labelledby="result-h">
+  <div class="panel result-summary">
+    <div class="score-ring" style="--pct: {{ pct }}">
+      <span class="score-ring-text"><strong>{{ result.score }} / {{ result.total }}</strong><small>correct</small></span>
+    </div>
+    <div>
+      <h2 id="result-h">{% if pct >= 80 %}Strong result{% elif pct >= 50 %}Good progress{% else %}Needs more practice{% endif %}</h2>
+      <p>You answered {{ pct }}% of the questions correctly. This score has been saved to your progress.</p>
+      <p class="actions">
+        <a class="btn btn--primary" href="{{ url_for('quiz_page', category=category) }}">Try another set</a>
+        <a class="btn btn--secondary" href="{{ url_for('progress_page') }}">View progress</a>
+      </p>
+    </div>
+  </div>
+
+  <h2 class="results-sub">Review your answers</h2>
+  <ul class="review">
+    {% for d in result.details %}
+    <li class="review-item review-item--{{ 'ok' if d.correct else 'bad' }}">
+      <span class="review-icon">{{ icon('check' if d.correct else 'x', 18) }}</span>
+      <div>
+        <p class="review-q">{{ d.question }}</p>
+        <p><span class="chip chip--{{ 'ok' if d.correct else 'danger' }}">{{ 'Correct' if d.correct else 'Incorrect' }}</span></p>
+        <p class="muted">Your answer: {{ d.your_answer }}</p>
+        {% if not d.correct %}<p>Correct answer: <strong>{{ d.correct_answer }}</strong></p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% else %}
+<form method="post" class="quiz" data-quiz action="{{ url_for('quiz_page', category=category) }}">
+  <div class="quiz-status">
+    <p class="quiz-count" data-quiz-count aria-live="polite">{{ questions|length }} questions</p>
+    <progress data-quiz-progress value="0" max="{{ questions|length }}" aria-label="Questions answered"></progress>
+  </div>
+  <div class="quiz-dots" data-quiz-dots></div>
+
+  {% for q in questions %}
+  <fieldset class="question" data-question tabindex="-1">
+    <input type="hidden" name="qid" value="{{ q.id }}">
+    <legend>{{ q.question }}</legend>
+    <div class="options">
+      {% for opt in q.options %}
+      <label class="option"><input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}"><span class="key" aria-hidden="true">{{ loop.index }}</span><span>{{ opt }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  {% endfor %}
+
+  <div class="quiz-actions">
+    <button type="button" class="btn btn--secondary" data-quiz-prev hidden>Previous</button>
+    <button type="button" class="btn btn--primary" data-quiz-next hidden>Next question</button>
+    <button type="submit" class="btn btn--primary" data-quiz-submit>Submit answers</button>
+    <span class="hint" data-quiz-unanswered hidden></span>
+  </div>
+  <p class="hint" data-quiz-hint hidden>Tip: press 1 to 4 to choose an answer and Enter to move on.</p>
+</form>
+{% endif %}
+{% endblock %}

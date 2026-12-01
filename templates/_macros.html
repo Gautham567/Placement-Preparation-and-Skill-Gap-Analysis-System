@@ -1,0 +1,15 @@
+{% macro icon(name, size=20) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro chip(priority) -%}
+{% set tone = {"On track": "ok", "Medium": "warn", "High": "danger"}.get(priority, "neutral") %}
+{% set glyph = {"ok": "check", "warn": "minus", "danger": "alert"}.get(tone, "minus") %}
+<span class="chip chip--{{ tone }}">{{ icon(glyph, 14) }}{{ priority }}</span>
+{%- endmacro %}
+
+{% macro trend_chip(value) -%}
+{% set tone = {"improving": "ok", "declining": "danger"}.get(value, "neutral") %}
+{% set glyph = {"improving": "up", "declining": "down"}.get(value, "minus") %}
+<span class="chip chip--{{ tone }}">{{ icon(glyph, 14) }}{{ value|capitalize }}</span>
+{%- endmacro %}
