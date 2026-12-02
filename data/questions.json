@@ -1,0 +1,18 @@
+[
+ {"id":"apt1","category":"aptitude","question":"What is 15% of 200?","options":["20","30","25","35"],"answer":1},
+ {"id":"apt2","category":"aptitude","question":"A 100 m long train passes a pole in 10 s. Its speed in km/h is?","options":["30","40","36","45"],"answer":2},
+ {"id":"apt3","category":"aptitude","question":"Next number in the series 2, 6, 12, 20, ?","options":["28","32","30","36"],"answer":2},
+ {"id":"apt4","category":"aptitude","question":"6 workers finish a job in 10 days. Days needed by 12 workers?","options":["5","8","20","6"],"answer":0},
+ {"id":"cod1","category":"coding","question":"Time complexity of binary search?","options":["O(n)","O(n log n)","O(1)","O(log n)"],"answer":3},
+ {"id":"cod2","category":"coding","question":"Which data structure follows LIFO?","options":["Queue","Stack","Heap","Graph"],"answer":1},
+ {"id":"cod3","category":"coding","question":"What does len([1, 2, [3, 4]]) return in Python?","options":["2","4","3","Error"],"answer":2},
+ {"id":"cod4","category":"coding","question":"Worst-case time complexity of bubble sort?","options":["O(n^2)","O(n log n)","O(n)","O(log n)"],"answer":0},
+ {"id":"tec1","category":"technical","question":"Which SQL clause filters grouped rows?","options":["WHERE","ORDER BY","LIMIT","HAVING"],"answer":3},
+ {"id":"tec2","category":"technical","question":"Which OSI layer handles routing?","options":["Network","Data link","Transport","Session"],"answer":0},
+ {"id":"tec3","category":"technical","question":"In ACID, what does the letter I stand for?","options":["Integrity","Indexing","Isolation","Inheritance"],"answer":2},
+ {"id":"tec4","category":"technical","question":"Which OOP concept hides internal details of an object?","options":["Polymorphism","Inheritance","Encapsulation","Recursion"],"answer":2},
+ {"id":"hr1","category":"hr","question":"Best way to answer 'Tell me about yourself'?","options":["Recite your resume line by line","Give a short summary of background, skills and goals","Talk about personal problems","Say there is nothing special"],"answer":1},
+ {"id":"hr2","category":"hr","question":"How should you answer 'What is your weakness?'","options":["Say you have none","Blame past colleagues","Name a real weakness and how you are improving it","Refuse to answer"],"answer":2},
+ {"id":"hr3","category":"hr","question":"What does the STAR method stand for?","options":["Situation, Target, Answer, Review","Skill, Task, Aim, Result","Story, Time, Action, Reflection","Situation, Task, Action, Result"],"answer":3},
+ {"id":"hr4","category":"hr","question":"What should you do before an interview?","options":["Research the company and role","Skip the job description","Avoid preparing","Memorise random facts"],"answer":0}
+]
