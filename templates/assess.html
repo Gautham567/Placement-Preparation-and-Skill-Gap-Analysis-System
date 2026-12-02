@@ -12,7 +12,7 @@
 {% endif %}
 
 <div class="assess-layout">
-  <form method="post" class="panel assess-form" data-ratings-form data-restore="{{ 'false' if submitted else 'true' }}">
+  <form method="post" class="panel assess-form" data-ratings-form data-restore="{{ 'false' if submitted else 'true' }}" data-saved-ratings='{{ current_user.ratings|tojson if current_user and current_user.ratings else "" }}'>
     <fieldset>
       <legend>Your current level</legend>
       {% for c in ALL_CATEGORIES %}

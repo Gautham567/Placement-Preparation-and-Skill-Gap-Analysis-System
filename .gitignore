@@ -2,5 +2,6 @@ venv/
 __pycache__/
 .pytest_cache/
 data/results.json
+data/users.json
 *.pyc
 .vscode/

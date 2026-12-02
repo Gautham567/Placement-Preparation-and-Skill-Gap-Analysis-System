@@ -10,17 +10,33 @@
 
 {% if not taken %}
 <div class="panel empty">
-  <p>No quiz attempts yet. Take a quiz and your scores will appear here.</p>
-  <a class="btn btn--primary" href="{{ url_for('quiz_home') }}">Choose a quiz</a>
+  <p>No quiz attempts yet. Take a 10-question quiz and your scores will appear here.</p>
+  <a class="btn btn--primary" href="{{ url_for('quiz_home') }}">Choose a quiz {{ icon('arrow', 18) }}</a>
 </div>
 {% else %}
-<section class="panel" aria-labelledby="overall-h">
-  <h2 id="overall-h">Overall</h2>
-  <dl class="stat-list stat-list--row">
-    <div><dt>Average score</dt><dd>{{ summary.overall_average }}%</dd></div>
-    <div><dt>Quizzes taken</dt><dd>{{ taken }}</dd></div>
-    <div><dt>Lowest average</dt><dd>{{ summary.weakest|label }}</dd></div>
-  </dl>
+<section class="kpi-grid" aria-labelledby="overall-h">
+  <h2 id="overall-h" class="visually-hidden">Overall</h2>
+  <article class="kpi-card">
+    <span class="kpi-icon kpi-icon--brand">{{ icon('trend', 20) }}</span>
+    <div>
+      <p class="kpi-label">Average score</p>
+      <p class="kpi-value">{{ summary.overall_average }}%</p>
+    </div>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-icon kpi-icon--aptitude">{{ icon('quiz', 20) }}</span>
+    <div>
+      <p class="kpi-label">Quizzes taken</p>
+      <p class="kpi-value">{{ taken }}</p>
+    </div>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-icon kpi-icon--warn">{{ icon('target', 20) }}</span>
+    <div>
+      <p class="kpi-label">Lowest average</p>
+      <p class="kpi-value">{{ summary.weakest|label }}</p>
+    </div>
+  </article>
 </section>
 
 <section class="panel panel--flush progress-table" aria-labelledby="by-area-h">
@@ -55,7 +71,7 @@
       <thead><tr><th scope="col">Area</th><th scope="col">Score</th><th scope="col">Percentage</th><th scope="col">Date</th></tr></thead>
       <tbody>
       {% for r in recent %}
-        <tr><th scope="row"><span class="swatch cat-{{ r.category }}"></span>{{ r.category|label }}</th><td>{{ r.score }} / {{ r.total }}</td><td>{{ r.percentage }}%</td><td>{{ (r.date or '')[:10] }} {{ (r.date or '')[11:16] }}</td></tr>
+        <tr><th scope="row"><span class="swatch cat-{{ r.category }}"></span>{{ r.category|label }}</th><td>{{ r.score }} / {{ r.total }}</td><td><span class="score-pill">{{ r.percentage }}%</span></td><td class="muted">{{ (r.date or '')[:10] }} {{ (r.date or '')[11:16] }}</td></tr>
       {% endfor %}
       </tbody>
     </table>

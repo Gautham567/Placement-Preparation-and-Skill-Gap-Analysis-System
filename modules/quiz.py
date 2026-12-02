@@ -7,6 +7,7 @@ from modules.validators import ValidationError, validate_category, validate_numb
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "questions.json"
 REQUIRED_KEYS = {"id", "category", "question", "options", "answer"}
+QUIZ_QUESTION_COUNT = 10
 
 
 def load_questions(path=DEFAULT_PATH):

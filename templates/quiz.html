@@ -3,7 +3,10 @@
 {% block title %}{{ category|label }} quiz{% endblock %}
 {% block content %}
 <header class="page-head">
-  <h1>{{ category|label }} quiz</h1>
+  <div class="page-head-row">
+    <h1>{{ category|label }} quiz</h1>
+    <span class="chip chip--neutral">{{ QUIZ_COUNT }} shuffled from 20</span>
+  </div>
   <nav class="seg" aria-label="Quiz areas">
     {% for c in ALL_CATEGORIES %}<a href="{{ url_for('quiz_page', category=c) }}" {% if c == category %}aria-current="page"{% endif %}>{{ c|label }}</a>{% endfor %}
   </nav>
@@ -20,14 +23,14 @@
       <h2 id="result-h">{% if pct >= 80 %}Strong result{% elif pct >= 50 %}Good progress{% else %}Needs more practice{% endif %}</h2>
       <p>You answered {{ pct }}% of the questions correctly. This score has been saved to your progress.</p>
       <p class="actions">
-        <a class="btn btn--primary" href="{{ url_for('quiz_page', category=category) }}">Try another set</a>
+        <a class="btn btn--primary" href="{{ url_for('quiz_page', category=category) }}">Try another set {{ icon('arrow', 18) }}</a>
         <a class="btn btn--secondary" href="{{ url_for('progress_page') }}">View progress</a>
       </p>
     </div>
   </div>
 
   <h2 class="results-sub">Review your answers</h2>
-  <ul class="review">
+  <ul class="review panel">
     {% for d in result.details %}
     <li class="review-item review-item--{{ 'ok' if d.correct else 'bad' }}">
       <span class="review-icon">{{ icon('check' if d.correct else 'x', 18) }}</span>
@@ -43,7 +46,7 @@
 </section>
 
 {% else %}
-<form method="post" class="quiz" data-quiz action="{{ url_for('quiz_page', category=category) }}">
+<form method="post" class="panel quiz quiz-card" data-quiz action="{{ url_for('quiz_page', category=category) }}">
   <div class="quiz-status">
     <p class="quiz-count" data-quiz-count aria-live="polite">{{ questions|length }} questions</p>
     <progress data-quiz-progress value="0" max="{{ questions|length }}" aria-label="Questions answered"></progress>
@@ -64,7 +67,7 @@
 
   <div class="quiz-actions">
     <button type="button" class="btn btn--secondary" data-quiz-prev hidden>Previous</button>
-    <button type="button" class="btn btn--primary" data-quiz-next hidden>Next question</button>
+    <button type="button" class="btn btn--primary" data-quiz-next hidden>Next question {{ icon('arrow', 18) }}</button>
     <button type="submit" class="btn btn--primary" data-quiz-submit>Submit answers</button>
     <span class="hint" data-quiz-unanswered hidden></span>
   </div>

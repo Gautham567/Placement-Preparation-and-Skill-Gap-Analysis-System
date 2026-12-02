@@ -10,9 +10,9 @@ def bank():
 
 
 def test_question_bank_loads(bank):
-    assert len(bank) == 16
+    assert len(bank) == 80
     for category in ("aptitude", "coding", "technical", "hr"):
-        assert len([q for q in bank if q["category"] == category]) == 4
+        assert len([q for q in bank if q["category"] == category]) == 20
 
 
 def test_ids_are_unique(bank):
@@ -21,14 +21,17 @@ def test_ids_are_unique(bank):
 
 
 def test_get_quiz_count_and_seed(bank):
-    first = get_quiz("coding", 3, bank, seed=1)
-    assert len(first) == 3
+    first = get_quiz("coding", 10, bank, seed=1)
+    assert len(first) == 10
+    assert len({q["id"] for q in first}) == 10
     assert all(q["category"] == "coding" for q in first)
-    assert first == get_quiz("coding", 3, bank, seed=1)
+    assert first == get_quiz("coding", 10, bank, seed=1)
+    second = get_quiz("coding", 10, bank, seed=2)
+    assert [q["id"] for q in first] != [q["id"] for q in second]
 
 
 def test_count_larger_than_pool_returns_all(bank):
-    assert len(get_quiz("hr", 50, bank)) == 4
+    assert len(get_quiz("hr", 50, bank)) == 20
 
 
 def test_invalid_quiz_requests(bank):
