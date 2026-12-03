@@ -8,7 +8,7 @@
   <div class="hero-copy">
     <span class="hero-kicker">{{ icon('award', 15) }}{% if current_user %}Personal workspace{% else %}Placement readiness hub{% endif %}</span>
     <h1>{% if current_user %}Welcome back, {{ current_user.name }}{% else %}Dashboard{% endif %}</h1>
-    <p class="lede">Rate your skills, practise your weakest area with 10-question quizzes, and track your improvement over time.</p>
+    <p class="lede">Rate your skills, practise your weakest area with quizzes, and track your improvement over time.</p>
   </div>
   <div class="hero-actions">
     <a class="btn btn--primary" href="{{ url_for('quiz_home') }}">Start a quiz {{ icon('arrow', 18) }}</a>
@@ -78,19 +78,18 @@
     <section class="panel panel--accent" aria-labelledby="next-h">
       <h2 id="next-h">Suggested next step</h2>
       {% if summary.weakest %}
-        <p>Your lowest quiz average is in <strong>{{ summary.weakest|label }}</strong>. A fresh 10-question set is the quickest way to raise it.</p>
+        <p>Your lowest quiz average is in <strong>{{ summary.weakest|label }}</strong>. A fresh quiz is the quickest way to raise it.</p>
         <p class="actions"><a class="btn btn--primary" href="{{ url_for('quiz_page', category=summary.weakest) }}">Practise {{ summary.weakest|label }} {{ icon('arrow', 18) }}</a></p>
       {% else %}
-        <p>Take your first 10-question quiz so the dashboard can highlight which area needs the most attention.</p>
+        <p>Take your first quiz so the dashboard can highlight which area needs the most attention.</p>
         <p class="actions"><a class="btn btn--primary" href="{{ url_for('quiz_page', category='aptitude') }}">Start an aptitude quiz {{ icon('arrow', 18) }}</a></p>
       {% endif %}
     </section>
   </div>
 
   <section class="panel panel--flush dash-wide" aria-labelledby="areas-h">
-    <div class="panel-head panel-head--row">
+    <div class="panel-head">
       <h2 id="areas-h">Practice areas</h2>
-      <span class="chip chip--neutral">{{ QUIZ_COUNT }} questions per quiz</span>
     </div>
     <div class="table-wrap" role="region" aria-labelledby="areas-h" tabindex="0">
       <table class="table">
