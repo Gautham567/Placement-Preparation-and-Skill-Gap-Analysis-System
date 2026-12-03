@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-hero" aria-hidden="true">
+    <span class="auth-badge">{{ icon('award', 16) }}PlacementPrep Account</span>
+    <h2>Pick up right where you left off.</h2>
+    <p>Sign in with your email and password to keep your skill gap profile, study roadmap, and quiz history synced to your account.</p>
+    <ul class="auth-perks">
+      <li>{{ icon('check', 16) }}Personal dashboard &amp; score trends</li>
+      <li>{{ icon('check', 16) }}Saved skill ratings &amp; study plans</li>
+      <li>{{ icon('check', 16) }}Curated practice questions across 4 domains</li>
+    </ul>
+  </section>
+
+  <section class="panel auth-card" aria-labelledby="login-h">
+    <header class="auth-head">
+      <h1 id="login-h">Sign in</h1>
+      <p class="muted">Enter your email address and password to continue.</p>
+    </header>
+
+    {% if error %}
+    <div class="alert alert--danger" role="alert">{{ icon('alert') }}<div>{{ error }}</div></div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}" class="auth-form">
+      <div class="field">
+        <label for="login-email">Email address</label>
+        <input class="input" id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" required autofocus>
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="input-wrap">
+          <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="login-password" aria-label="Show password" hidden>{{ icon('eye', 18) }}</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">Sign in {{ icon('arrow', 18) }}</button>
+    </form>
+
+    <p class="auth-switch muted">New to PlacementPrep? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </section>
+</div>
+{% endblock %}

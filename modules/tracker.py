@@ -23,7 +23,7 @@ def load_results(path):
     return data
 
 
-def log_result(category, score, total, path, when=None):
+def log_result(category, score, total, path, when=None, user=None):
     """Validate and append one practice result. Returns the saved entry."""
     category = validate_category(category)
     if not isinstance(score, int) or not isinstance(total, int):
@@ -37,6 +37,8 @@ def log_result(category, score, total, path, when=None):
         "percentage": round(100 * score / total, 1),
         "date": (when or datetime.now()).isoformat(timespec="seconds"),
     }
+    if user:
+        entry["user"] = user.strip().lower()
     results = load_results(path)
     results.append(entry)
     file = Path(path)

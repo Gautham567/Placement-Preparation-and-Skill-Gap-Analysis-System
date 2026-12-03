@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-hero" aria-hidden="true">
+    <span class="auth-badge">{{ icon('award', 16) }}Free Student Account</span>
+    <h2>Save your placement preparation journey.</h2>
+    <p>Register with your email and password so every quiz attempt, skill rating, and study schedule stays saved for you.</p>
+    <ul class="auth-perks">
+      <li>{{ icon('check', 16) }}Shuffled questions in every practice quiz</li>
+      <li>{{ icon('check', 16) }}Live skill radar &amp; weighted study hours</li>
+      <li>{{ icon('check', 16) }}Private progress tracking &amp; sparklines</li>
+    </ul>
+  </section>
+
+  <section class="panel auth-card" aria-labelledby="register-h">
+    <header class="auth-head">
+      <h1 id="register-h">Create account</h1>
+      <p class="muted">Register with your email ID and password to save your details.</p>
+    </header>
+
+    {% if error %}
+    <div class="alert alert--danger" role="alert">{{ icon('alert') }}<div>{{ error }}</div></div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('register') }}" class="auth-form">
+      <div class="field">
+        <label for="reg-name">Full name <span class="muted">(optional)</span></label>
+        <input class="input" id="reg-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Aarav Patel" value="{{ name }}">
+      </div>
+
+      <div class="field">
+        <label for="reg-email">Email address</label>
+        <input class="input" id="reg-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" required>
+      </div>
+
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <div class="input-wrap">
+          <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="At least 6 characters" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="reg-password" aria-label="Show password" hidden>{{ icon('eye', 18) }}</button>
+        </div>
+        <p class="hint">Minimum 6 characters.</p>
+      </div>
+
+      <div class="field">
+        <label for="reg-confirm">Confirm password</label>
+        <div class="input-wrap">
+          <input class="input" id="reg-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Re-enter your password" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="reg-confirm" aria-label="Show password" hidden>{{ icon('eye', 18) }}</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">Create account {{ icon('arrow', 18) }}</button>
+    </form>
+
+    <p class="auth-switch muted">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </section>
+</div>
+{% endblock %}

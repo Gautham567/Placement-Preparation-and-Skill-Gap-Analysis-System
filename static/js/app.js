@@ -2,14 +2,24 @@
 (function () {
   "use strict";
 
-  var KEY = "pp.ratings";
+  var USER_KEY = (document.body && document.body.dataset.userKey) || "guest";
+  var KEY = "pp.ratings." + USER_KEY;
   var CATS = ["aptitude", "coding", "technical", "hr"];
   var LABEL = { aptitude: "Aptitude", coding: "Coding", technical: "Technical", hr: "HR" };
   var LEVEL = { 1: "Beginner", 2: "Basic", 3: "Comfortable", 4: "Strong", 5: "Expert" };
   var TARGET = 4;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- stored ratings (this device only) ---------- */
+  function parseSavedRatings(el) {
+    if (!el || !el.dataset.savedRatings) return null;
+    try {
+      var data = JSON.parse(el.dataset.savedRatings);
+      var ok = CATS.every(function (c) { return Number.isInteger(data[c]) && data[c] >= 1 && data[c] <= 5; });
+      return ok ? data : null;
+    } catch (e) { return null; }
+  }
+
+  /* ---------- stored ratings (per account / device) ---------- */
   function loadRatings() {
     try {
       var raw = window.localStorage.getItem(KEY);
@@ -74,7 +84,9 @@
   function initHome() {
     var svg = document.querySelector("[data-radar-home]");
     if (!svg) return;
-    var ratings = loadRatings();
+    var serverRatings = parseSavedRatings(svg);
+    if (serverRatings) saveRatings(serverRatings);
+    var ratings = serverRatings || loadRatings();
     window.PPRadar.render(svg, ratings);
     var empty = document.querySelector("[data-profile-empty]");
     var gaps = document.querySelector("[data-profile-gaps]");
@@ -109,7 +121,7 @@
     }
 
     if (form.dataset.restore === "true") {
-      var saved = loadRatings();
+      var saved = parseSavedRatings(form) || loadRatings();
       if (saved) CATS.forEach(function (c) { form.elements[c].value = saved[c]; });
     }
     form.addEventListener("input", sync);
@@ -321,6 +333,21 @@
     });
   }
 
+  function initPasswordToggles() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pw-toggle]"), function (btn) {
+      var input = document.getElementById(btn.dataset.pwToggle);
+      if (!input) return;
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        var use = btn.querySelector("use");
+        if (use) use.setAttribute("href", show ? "#i-eye-off" : "#i-eye");
+      });
+    });
+  }
+
   initNav();
   initHome();
   initAssess();
@@ -329,4 +356,5 @@
   initCopy();
   initSparks();
   initBack();
+  initPasswordToggles();
 })();

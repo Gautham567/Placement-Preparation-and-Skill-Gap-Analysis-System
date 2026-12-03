@@ -10,12 +10,12 @@
   <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script defer src="{{ url_for('static', filename='js/radar.js') }}"></script>
   <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
 </head>
-<body class="shell">
+<body class="shell" data-user-key="{{ current_user.email if current_user else 'guest' }}">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -33,16 +33,28 @@
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
   </svg>
 
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="Open menu">{{ icon('menu', 22) }}</button>
     <span class="topbar-title">PlacementPrep</span>
+    {% if current_user %}
+    <span class="topbar-user">{{ current_user.name }}</span>
+    {% else %}
+    <a class="topbar-auth" href="{{ url_for('login') }}">Sign in</a>
+    {% endif %}
   </header>
 
   <aside class="sidebar" id="sidebar" aria-label="Main">
     <a class="brand" href="{{ url_for('index') }}">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#7fd1bd"/><rect x="7" y="17" width="4.5" height="8" rx="1" fill="#0b3a33"/><rect x="13.75" y="12" width="4.5" height="13" rx="1" fill="#0b3a33"/><rect x="20.5" y="7" width="4.5" height="18" rx="1" fill="#0b3a33"/></svg>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7fd1bd"/><rect x="7" y="17" width="4.5" height="8" rx="1.2" fill="#09302a"/><rect x="13.75" y="12" width="4.5" height="13" rx="1.2" fill="#09302a"/><rect x="20.5" y="7" width="4.5" height="18" rx="1.2" fill="#09302a"/></svg>
       <span>PlacementPrep</span>
     </a>
     <nav aria-label="Primary">
@@ -57,12 +69,47 @@
       <ul class="nav-list">
         <li><a class="nav-link" href="{{ url_for('progress_page') }}" {% if ep == 'progress_page' %}aria-current="page"{% endif %}>{{ icon('trend') }}Progress</a></li>
       </ul>
+      {% if not current_user %}
+      <p class="nav-title nav-title--spaced">Account</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="{{ url_for('login') }}" {% if ep == 'login' %}aria-current="page"{% endif %}>{{ icon('login') }}Sign in</a></li>
+        <li><a class="nav-link" href="{{ url_for('register') }}" {% if ep == 'register' %}aria-current="page"{% endif %}>{{ icon('user') }}Register</a></li>
+      </ul>
+      {% endif %}
     </nav>
-    <p class="sidebar-note">There is no sign-in. Quiz results are saved on the server and shared by everyone who uses this site.</p>
+
+    <div class="sidebar-account">
+      {% if current_user %}
+      <div class="user-card">
+        <span class="user-avatar" aria-hidden="true">{{ current_user.name[0]|upper }}</span>
+        <div class="user-meta">
+          <strong class="user-name">{{ current_user.name }}</strong>
+          <span class="user-email">{{ current_user.email }}</span>
+        </div>
+      </div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit" class="btn-sidebar-logout">{{ icon('logout', 16) }}Sign out</button>
+      </form>
+      {% else %}
+      <p class="sidebar-note">Sign in or register to save your skill ratings and quiz progress to your account.</p>
+      {% endif %}
+    </div>
   </aside>
   <div class="scrim" data-scrim hidden></div>
 
   <main id="main" tabindex="-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+        {% for tone, msg in messages %}
+          <div class="alert alert--{{ 'ok' if tone == 'ok' else ('danger' if tone == 'danger' else 'info') }}" role="status">
+            {{ icon('check' if tone == 'ok' else ('alert' if tone == 'danger' else 'user')) }}
+            <div>{{ msg }}</div>
+          </div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
     {% block content %}{% endblock %}
   </main>
 </body>

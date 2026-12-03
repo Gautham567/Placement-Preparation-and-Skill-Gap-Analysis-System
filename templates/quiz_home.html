@@ -1,20 +1,28 @@
 {% extends "base.html" %}
+{% from "_macros.html" import icon %}
 {% block title %}Quizzes{% endblock %}
 {% block content %}
 <header class="page-head">
   <h1>Quizzes</h1>
-  <p class="lede">Each quiz has up to five questions. Your score is saved to your progress when you submit.</p>
+  <p class="lede">Each quiz selects shuffled questions from our question bank. Your score is saved to your progress when you submit.</p>
 </header>
 <div class="areas">
   {% for c in ALL_CATEGORIES %}
   {% set d = summary.categories[c] %}
   <section class="panel area cat-{{ c }}" aria-labelledby="area-{{ c }}">
-    <h2 id="area-{{ c }}">{{ c|label }}</h2>
+    <div class="area-head">
+      <h2 id="area-{{ c }}">{{ c|label }}</h2>
+    </div>
     <p class="muted">{{ TOPICS[c]|join(', ') }}.</p>
-    <p class="area-stat">
-      {% if d.attempts %}Average {{ d.average }}% across {{ d.attempts }} {{ 'attempt' if d.attempts == 1 else 'attempts' }}{% else %}Not attempted yet{% endif %}
-    </p>
-    <a class="btn btn--primary" href="{{ url_for('quiz_page', category=c) }}">Start {{ c|label }} quiz</a>
+    <div class="area-progress">
+      <p class="area-stat">
+        {% if d.attempts %}Average {{ d.average }}% across {{ d.attempts }} {{ 'attempt' if d.attempts == 1 else 'attempts' }}{% else %}Not attempted yet{% endif %}
+      </p>
+      {% if d.attempts %}
+      <div class="meter" role="img" aria-label="Average {{ d.average }} percent"><span style="--value: {{ d.average }}%"></span></div>
+      {% endif %}
+    </div>
+    <a class="btn btn--primary" href="{{ url_for('quiz_page', category=c) }}">Start {{ c|label }} quiz {{ icon('arrow', 18) }}</a>
   </section>
   {% endfor %}
 </div>

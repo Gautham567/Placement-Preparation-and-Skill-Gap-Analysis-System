@@ -8,10 +8,11 @@ FORM = {"aptitude": "2", "coding": "1", "technical": "3", "hr": "5", "days": "10
 def client(tmp_path):
     app.config["TESTING"] = True
     app.config["RESULTS_PATH"] = str(tmp_path / "results.json")
+    app.config["USERS_PATH"] = str(tmp_path / "users.json")
     return app.test_client()
 
 
-@pytest.mark.parametrize("url", ["/", "/assess", "/quiz", "/quiz/hr", "/progress", "/interview"])
+@pytest.mark.parametrize("url", ["/", "/assess", "/quiz", "/quiz/hr", "/progress", "/interview", "/login", "/register"])
 def test_pages_load(client, url):
     assert client.get(url).status_code == 200
 
@@ -78,3 +79,46 @@ def test_progress_shows_history(client):
     client.post("/quiz/coding", data={"qid": ["cod1"], "q_cod1": "3"})
     html = client.get("/progress").data
     assert b'data-spark="100.0"' in html
+
+
+@pytest.mark.parametrize("category", ["aptitude", "coding", "technical", "hr"])
+def test_quiz_asks_10_questions_per_section(client, category):
+    html = client.get(f"/quiz/{category}").data.decode("utf-8")
+    assert html.count('name="qid"') == 10
+
+
+def test_register_login_and_saved_details(client):
+    res = client.post(
+        "/register",
+        data={
+            "name": "Priya",
+            "email": "Priya@Example.com",
+            "password": "secret123",
+            "confirm_password": "secret123",
+        },
+        follow_redirects=True,
+    )
+    assert res.status_code == 200
+    assert b"Welcome back, Priya" in res.data
+
+    # Save skill assessment and quiz result for this signed-in user
+    client.post("/assess", data=FORM)
+    client.post("/quiz/aptitude", data={"qid": ["apt1"], "q_apt1": "1"})
+
+    # Sign out and ensure private progress is not shown to guests
+    client.post("/logout", follow_redirects=True)
+    assert b"Welcome back, Priya" not in client.get("/").data
+    assert b"No quiz attempts yet" in client.get("/progress").data
+
+    # Log back in and verify saved details and quiz progress are restored
+    login_res = client.post(
+        "/login",
+        data={"email": "priya@example.com", "password": "secret123"},
+        follow_redirects=True,
+    )
+    assert login_res.status_code == 200
+    assert b"Welcome back, Priya" in login_res.data
+    assert b"100.0%" in client.get("/progress").data
+    assess_html = client.get("/assess").data
+    assert b'value="10"' in assess_html
+
