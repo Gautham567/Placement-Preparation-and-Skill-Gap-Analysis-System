@@ -3,10 +3,7 @@
 {% block title %}{{ category|label }} quiz{% endblock %}
 {% block content %}
 <header class="page-head">
-  <div class="page-head-row">
-    <h1>{{ category|label }} quiz</h1>
-    <span class="chip chip--neutral">{{ QUIZ_COUNT }} shuffled from 20</span>
-  </div>
+  <h1>{{ category|label }} quiz</h1>
   <nav class="seg" aria-label="Quiz areas">
     {% for c in ALL_CATEGORIES %}<a href="{{ url_for('quiz_page', category=c) }}" {% if c == category %}aria-current="page"{% endif %}>{{ c|label }}</a>{% endfor %}
   </nav>
