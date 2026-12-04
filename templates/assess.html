@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, chip %}
+{% from "_macros.html" import icon, chip, area_icon %}
 {% block title %}Skills and plan{% endblock %}
 {% block content %}
 <header class="page-head">
@@ -63,7 +63,7 @@
         <thead><tr><th scope="col">Area</th><th scope="col">Your rating</th><th scope="col">Gap to target</th><th scope="col">Priority</th></tr></thead>
         <tbody>
         {% for row in analysis %}
-          <tr><th scope="row"><span class="swatch cat-{{ row.category }}"></span>{{ row.category|label }}</th><td>{{ row.rating }} of 5</td><td>{{ row.gap }}</td><td>{{ chip(row.priority) }}</td></tr>
+          <tr><th scope="row">{{ area_icon(row.category) }}{{ row.category|label }}</th><td>{{ row.rating }} of 5</td><td>{{ row.gap }}</td><td>{{ chip(row.priority) }}</td></tr>
         {% endfor %}
         </tbody>
       </table>
@@ -78,14 +78,14 @@
     {% for e in plan.entries %}<span class="cat-{{ e.category }}" style="flex-grow: {{ e.hours }}"></span>{% endfor %}
   </div>
   <ul class="legend legend--plan">
-    {% for e in plan.entries %}<li><span class="swatch cat-{{ e.category }}"></span>{{ e.category|label }}, {{ '%g'|format(e.hours) }} h</li>{% endfor %}
+    {% for e in plan.entries %}<li>{{ area_icon(e.category) }}{{ e.category|label }}, {{ '%g'|format(e.hours) }} h</li>{% endfor %}
   </ul>
 
   <div class="plan-list">
     {% for e in plan.entries %}
     <details class="plan-item" {% if loop.first %}open{% endif %}>
       <summary>
-        <span class="plan-name"><span class="swatch cat-{{ e.category }}"></span>{{ e.category|label }}</span>
+        <span class="plan-name">{{ area_icon(e.category) }}{{ e.category|label }}</span>
         {{ chip(e.priority) }}
         <span class="plan-hours">{{ '%g'|format(e.hours) }} hours</span>
       </summary>

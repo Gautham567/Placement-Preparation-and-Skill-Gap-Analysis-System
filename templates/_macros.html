@@ -2,6 +2,20 @@
 <svg class="icon" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
 {%- endmacro %}
 
+{% macro area_icon(category, size=20) -%}
+<svg class="area-icon cat-{{ category }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {% if category == 'aptitude' %}
+  <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><circle cx="8" cy="10" r=".5"/><circle cx="12" cy="10" r=".5"/><circle cx="16" cy="10" r=".5"/><circle cx="8" cy="14" r=".5"/><circle cx="12" cy="14" r=".5"/><circle cx="16" cy="14" r=".5"/><circle cx="8" cy="18" r=".5"/><line x1="12" y1="18" x2="16" y2="18"/>
+  {% elif category == 'coding' %}
+  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/>
+  {% elif category == 'technical' %}
+  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
+  {% elif category == 'hr' %}
+  <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M17 3.13a4 4 0 0 1 0 7.75"/>
+  {% endif %}
+</svg>
+{%- endmacro %}
+
 {% macro chip(priority) -%}
 {% set tone = {"On track": "ok", "Medium": "warn", "High": "danger"}.get(priority, "neutral") %}
 {% set glyph = {"ok": "check", "warn": "minus", "danger": "alert"}.get(tone, "minus") %}
