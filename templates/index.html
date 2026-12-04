@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, chip, trend_chip %}
+{% from "_macros.html" import icon, chip, trend_chip, area_icon %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 {% set taken = summary.categories.values()|map(attribute='attempts')|sum %}
@@ -98,7 +98,7 @@
         {% for c in ALL_CATEGORIES %}
           {% set d = summary.categories[c] %}
           <tr>
-            <th scope="row"><span class="swatch cat-{{ c }}"></span>{{ c|label }}</th>
+            <th scope="row">{{ area_icon(c) }}{{ c|label }}</th>
             <td class="col-topics muted">{{ TOPICS[c]|join(', ') }}</td>
             <td>{{ d.attempts }}</td>
             <td>{% if d.attempts %}<span class="score-pill">{{ d.average }}%</span>{% else %}<span class="muted">None yet</span>{% endif %}</td>
@@ -118,7 +118,7 @@
         <thead><tr><th scope="col">Area</th><th scope="col">Score</th><th scope="col">Percentage</th><th scope="col">Date</th></tr></thead>
         <tbody>
         {% for r in recent %}
-          <tr><th scope="row"><span class="swatch cat-{{ r.category }}"></span>{{ r.category|label }}</th><td>{{ r.score }} / {{ r.total }}</td><td><span class="score-pill">{{ r.percentage }}%</span></td><td class="muted">{{ (r.date or '')[:10] }}</td></tr>
+          <tr><th scope="row">{{ area_icon(r.category) }}{{ r.category|label }}</th><td>{{ r.score }} / {{ r.total }}</td><td><span class="score-pill">{{ r.percentage }}%</span></td><td class="muted">{{ (r.date or '')[:10] }}</td></tr>
         {% endfor %}
         </tbody>
       </table>
